@@ -1,0 +1,20 @@
+$ajaxUtils.sendGetRequest(
+  allCategoriesUrl,
+  function (responseHandler) {
+  $ajaxUtils.sendGetRequest(
+  allCategoriesUrl,
+  function (categories) {
+
+    var randomCategoryShortName = chooseRandomCategory(categories);
+
+    homeHtml = insertProperty(
+      homeHtml,
+      "randomCategoryShortName",
+      "'" + randomCategoryShortName + "'"
+    );
+
+    insertHtml("#main-content", homeHtml);
+
+  },
+  true
+);
